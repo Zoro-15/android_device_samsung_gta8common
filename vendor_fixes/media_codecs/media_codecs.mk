@@ -1,3 +1,4 @@
 PRODUCT_COPY_FILES += \
     device/samsung/gta8/vendor_fixes/media_codecs/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
-    device/samsung/gta8/vendor_fixes/media_codecs/media_codecs_performance.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml
+    device/samsung/gta8/vendor_fixes/media_codecs/media_codecs_performance.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml \
+    device/samsung/gta8/vendor_fixes/media_codecs/media_codecs_google_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_audio.xml
