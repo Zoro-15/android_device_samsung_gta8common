@@ -6,16 +6,13 @@
 # Enable updating of APEXes
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 
+$(call inherit-product, vendor/samsung/gta8/gta8-vendor.mk)
+
 # API levels
 PRODUCT_SHIPPING_API_LEVEL := 30
 
 # fastbootd
 PRODUCT_PACKAGES += \
-    libui_shim_gta8 \
-    libc2_shim_gta8 \
-    libsec_ssl_shim \
-    libsec_base_shim \
-    libsec_ima_shim \
     android.hardware.fastboot@1.1-impl-mock \
     fastbootd
 
@@ -31,7 +28,6 @@ PRODUCT_PACKAGES += DeviceFrameworkOverlay \
 
 PRODUCT_PACKAGES += gta8_vendor_manifest.xml
 PRODUCT_PACKAGES += vendor.gta8.power-aot
-PRODUCT_PACKAGES += android.hardware.biometrics.face-service.samsung
 PRODUCT_PACKAGES += camera.ums512
 PRODUCT_PACKAGES += libstagefright_sprd_mp3dec libstagefright_sprd_mp3enc
 PRODUCT_PACKAGES += audio.bluetooth.ums512_gta8 audio.bluetooth.default
@@ -40,17 +36,21 @@ PRODUCT_PACKAGES += folio_daemon
 PRODUCT_PACKAGES += folio-daemon_Settings
 PRODUCT_PACKAGES += afc_mode.rc
 PRODUCT_PACKAGES += OtaOverlayGta8
+PRODUCT_PACKAGES += libcomposer_res21_v30 libcomposer_res22_v30
 
 PRODUCT_SYSTEM_PROPERTIES += persist.sys.folio.enabled=0
 
-# Camera2Api Temporary Fix
-PRODUCT_SYSTEM_PROPERTIES += debug.stagefright.c2inputsurface=-1
+# DEXOPT
+PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := speed
+PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed
 
-# Override kernel BPF version
-PRODUCT_SYSTEM_PROPERTIES += ro.bpf.kver_override=5.10.239
+# Use a profile based boot image for this device
+PRODUCT_USE_PROFILE_FOR_BOOT_IMAGE := true
 
-# Kernel
-PRODUCT_ENABLE_UFFD_GC := false
+# Enable whole-program R8 Java optimizations for SystemUI and system_server,
+# but also allow explicit overriding for testing and development.
+SYSTEM_OPTIMIZE_JAVA := true
+SYSTEMUI_OPTIMIZE_JAVA := true
 
 # Overlays
 PRODUCT_ENFORCE_RRO_TARGETS := *
@@ -60,6 +60,19 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
 # Product characteristics
 PRODUCT_CHARACTERISTICS := tablet
+
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
+PRODUCT_BUILD_VBMETA_IMAGE := false
+
+PRODUCT_PRECOMPILED_SEPOLICY := false
+
+# Compatibility matrix
+DEVICE_COMPATIBILITY_MATRIX_FILE := $(LOCAL_PATH)/vintf/compatibility_matrix.device.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := $(LOCAL_PATH)/vintf/compatibility_matrix.framework.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(LOCAL_PATH)/vintf/device_framework_matrix.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(LOCAL_PATH)/vintf/device_framework_matrix_lineage.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(LOCAL_PATH)/vintf/compatibility_matrix.xml
 
 # Rootdir
 PRODUCT_PACKAGES += \
@@ -75,7 +88,26 @@ PRODUCT_PACKAGES += \
     init.storage.rc \
     init.ums512_25c10.rc \
     init.ums512_25c10.usb.rc \
-    init.flash_recovery.rc
+    vendor_flash_recovery.rc
+
+PRODUCT_PACKAGES += \
+    libui_shim_gta8 \
+    libc2_shim_gta8 \
+    libsec_ssl_shim \
+    libsec_base_shim \
+    libsec_ima_shim
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/fstab.ums512_25c10:$(TARGET_COPY_OUT_RAMDISK)/fstab.ums512_25c10
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/init.recovery.ums512_25c10.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.ums512_25c10.rc
+
+# Keymaster
+PRODUCT_PACKAGES += \
+    android.hardware.security.keymint-service \
+    android.hardware.hardware_keystore.xml \
+    android.hardware.gatekeeper@1.0-service.software
 
 # Exclude 32 bit libraries
 PRODUCT_PACKAGES_EXCLUDE_32BIT += \
@@ -87,22 +119,9 @@ PRODUCT_PACKAGES_EXCLUDE_32BIT += \
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
 
-# Inherit the proprietary files
+# Sepolicy
 PRODUCT_COPY_FILES += device/samsung/gta8/sepolicy/vendor/vendor_service_contexts:$(TARGET_COPY_OUT_VENDOR)/etc/selinux/vendor_service_contexts
-
-$(call inherit-product, vendor/samsung/gta8/gta8-vendor.mk)
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/rootdir/etc/fstab.ums512_25c10:$(TARGET_COPY_OUT_RAMDISK)/fstab.ums512_25c10
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/rootdir/etc/init.recovery.ums512_25c10.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.ums512_25c10.rc
-
-# Compatibility matrix
-DEVICE_COMPATIBILITY_MATRIX_FILE := $(LOCAL_PATH)/vintf/compatibility_matrix.device.xml
-DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := $(LOCAL_PATH)/vintf/compatibility_matrix.framework.xml
-DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(LOCAL_PATH)/vintf/device_framework_matrix.xml
-DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(LOCAL_PATH)/vintf/compatibility_matrix.xml
+PRODUCT_COPY_FILES += device/samsung/gta8/sepolicy/vendor/vendor_sepolicy.cil:$(TARGET_COPY_OUT_VENDOR)/etc/selinux/vendor_sepolicy.cil
 
 PRODUCT_PACKAGES += \
     gta8_symlink_firmware_audio_structure \
@@ -172,30 +191,23 @@ gta8_vfix_rc := android.hardware.wifi.supplicant-service hostapd.android \
     vendor.samsung.hardware.wifi@2.0-service vendor.sprd.hardware.athuaqin@1.0-service \
     vendor.sprd.hardware.cplog_svc@1.0-service
 
-PRODUCT_COPY_FILES += $(foreach rc,$(gta8_vfix_rc),\
-    device/samsung/gta8/vendor_fixes/etc/init/$(rc).rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/$(rc).rc)
-
-PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
-
-PRODUCT_BUILD_VBMETA_IMAGE := false
-
-PRODUCT_PRECOMPILED_SEPOLICY := false
-
-PRODUCT_COPY_FILES += \
-    device/samsung/gta8/sepolicy/vendor/vendor_sepolicy.cil:$(TARGET_COPY_OUT_VENDOR)/etc/selinux/vendor_sepolicy.cil
-
-PRODUCT_PACKAGES += libcomposer_res21_v30 libcomposer_res22_v30
-
 PRODUCT_PACKAGES += \
     vndservicemanager \
     vndservice
 
+# Permissions
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml \
     frameworks/native/data/etc/android.hardware.wifi.direct.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.direct.xml \
     frameworks/native/data/etc/android.hardware.wifi.passpoint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.passpoint.xml \
-    frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml
+    frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml \
+    frameworks/native/data/etc/android.hardware.biometrics.face.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/android.hardware.biometrics.face.xml \
+    frameworks/native/data/etc/android.software.app_widgets.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/android.software.app_widgets.xml \
+    frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
+    frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml \
+    device/samsung/gta8wifi/folio-daemon/privapp-permissions-folio.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-folio.xml
 
+# vendor_fixes
 PRODUCT_COPY_FILES += \
     device/samsung/gta8/vendor_fixes/etc/init/android.hardware.wifi.supplicant-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.wifi.supplicant-service.rc \
     device/samsung/gta8/vendor_fixes/etc/init/hostapd.android.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hostapd.android.rc \
@@ -207,37 +219,16 @@ PRODUCT_COPY_FILES += \
     device/samsung/gta8/vendor_fixes/etc/init/vendor.samsung.hardware.tlc.kg@1.1-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.samsung.hardware.tlc.kg@1.1-service.rc \
     device/samsung/gta8/vendor_fixes/etc/init/vendor.samsung.hardware.wifi@2.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.samsung.hardware.wifi@2.0-service.rc \
     device/samsung/gta8/vendor_fixes/etc/init/vendor.sprd.hardware.athuaqin@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.sprd.hardware.athuaqin@1.0-service.rc \
-    device/samsung/gta8/vendor_fixes/etc/init/vendor.sprd.hardware.cplog_svc@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.sprd.hardware.cplog_svc@1.0-service.rc
+    device/samsung/gta8/vendor_fixes/etc/init/vendor.sprd.hardware.cplog_svc@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.sprd.hardware.cplog_svc@1.0-service.rc \
+    device/samsung/gta8/vendor_fixes/ueventd.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc
 
-PRODUCT_COPY_FILES += device/samsung/gta8/vendor_fixes/ueventd.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc
-PRODUCT_COPY_FILES += frameworks/native/data/etc/android.hardware.biometrics.face.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/android.hardware.biometrics.face.xml
-PRODUCT_COPY_FILES += frameworks/native/data/etc/android.software.app_widgets.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/android.software.app_widgets.xml
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/sepolicy/system_ext/mapping/30.0.system.cil:$(TARGET_COPY_OUT_SYSTEM)/etc/selinux/mapping/30.0.cil \
-    $(LOCAL_PATH)/sepolicy/system_ext/mapping/30.0.system_ext.cil:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/selinux/mapping/30.0.cil
-
-PRODUCT_PACKAGES += \
-    android.hardware.security.keymint-service.nonsecure \
-    android.hardware.hardware_keystore.xml \
-    com.android.hardware.gatekeeper.nonsecure
+PRODUCT_COPY_FILES += $(foreach rc,$(gta8_vfix_rc),\
+    device/samsung/gta8/vendor_fixes/etc/init/$(rc).rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/$(rc).rc)
 
 $(call inherit-product, device/samsung/gta8/vendor_fixes/seccomp_policy/seccomp.mk)
-$(call inherit-product, device/samsung/gta8/vendor_fixes/keymaster/keymaster.mk)
 $(call inherit-product, device/samsung/gta8/vendor_fixes/gralloc/gralloc.mk)
 $(call inherit-product, device/samsung/gta8/vendor_fixes/libion_sprd/libion_sprd.mk)
 $(call inherit-product, device/samsung/gta8/vendor_fixes/media_codecs/media_codecs.mk)
 $(call inherit-product, device/samsung/gta8/vendor_fixes/omx/omx.mk)
 $(call inherit-product, device/samsung/gta8/vendor_fixes/bt_audio/bt_audio.mk)
 $(call inherit-product, device/samsung/gta8/vendor_fixes/display_orientation_fix/display_orientation_fix.mk)
-$(call inherit-product, device/samsung/gta8/socko/socko.mk)
-
-# Lineage Health
-$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/power_supply/battery/batt_slate_mode)
-$(call soong_config_set,lineage_health,charging_control_charging_enabled,0)
-$(call soong_config_set,lineage_health,charging_control_charging_disabled,1)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,true)
-$(call soong_config_set,lineage_health,fast_charge_node,/sys/class/sec/afc/afc_disable_val)
-$(call soong_config_set,lineage_health,fast_charge_value_none,1)
-$(call soong_config_set,lineage_health,fast_charge_value_fast_charge,0)

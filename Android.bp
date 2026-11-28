@@ -159,7 +159,7 @@ install_symlink {
 cc_library_shared {
     name: "libui_shim_gta8",
     srcs: ["shim/gbm_shim.cpp"],
-    shared_libs: ["libui", "libcutils", "libutils", "android.hardware.graphics.common-V7-ndk"],
+    shared_libs: ["libui", "libcutils", "libutils", "android.hardware.graphics.common-V5-ndk"],
     vendor: true,
 }
 
@@ -204,14 +204,6 @@ prebuilt_etc_xml {
     soc_specific: true,
 }
 
-cc_library_shared {
-    name: "libgb_new_shim_gta8",
-    srcs: ["shim/gb_new.c"],
-    vendor: true,
-    compile_multilib: "32",
-    stl: "none",
-    system_shared_libs: ["libc"],
-}
 
 prebuilt_etc {
     name: "afc_mode.rc",

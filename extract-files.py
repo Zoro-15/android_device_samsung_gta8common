@@ -78,6 +78,37 @@ class GTA8FixupsModule(ExtractUtilsModule):
             print(f"       {old.strip(chr(34))} -> {new.strip(chr(34))}")
             print(f"       Occurrences: {count}")
 
+        mk = os.path.join(
+            self.vendor_path,
+            os.path.basename(os.path.normpath(self.vendor_path)) + "-vendor.mk",
+        )
+        with open(mk, encoding="utf-8") as f:
+            mk_text = f.read()
+
+        for mod in (
+            "android.hardware.soundtrigger@2.0-impl",
+            "gralloc.default",
+        ):
+            old_name = f'name: "{mod}",'
+            if text.count(old_name) != 1:
+                raise RuntimeError(f"Module not found uniquely: {mod}")
+            text = text.replace(
+                old_name,
+                f'name: "{mod}_stock",\n    stem: "{mod}",',
+            )
+            mk_text, n = re.subn(
+                rf"(?<![\w@.-]){re.escape(mod)}(?=\s|\\|$)",
+                f"{mod}_stock",
+                mk_text,
+                flags=re.M,
+            )
+            if n == 0:
+                raise RuntimeError(f"Package not found in {mk}: {mod}")
+            print(f"RENAMED: {mod} -> {mod}_stock")
+
+        with open(mk, "w", encoding="utf-8") as f:
+            f.write(mk_text)
+
         temp = path + ".tmp-dependency-fixups"
         with open(temp, "w", encoding="utf-8") as f:
             f.write(text)

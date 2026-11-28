@@ -1,5 +1,5 @@
 #!/bin/bash
-OTA_TAG=ota-linegeos24
+OTA_TAG=ota-linegeos21
 RD=$(cd "$(dirname "$0")/.." && pwd)
 cd "$RD" || exit 1
 dev=$(basename "$RD")

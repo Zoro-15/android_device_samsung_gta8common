@@ -79,7 +79,6 @@ Only the three quirks included above are recognized at this point:
 
     <Decoders>
 <!--
-        <MediaCodec name="OMX.sprd.mp3.decoder" type="audio/mpeg" />
         <MediaCodec name="OMX.sprd.mp3l1.decoder" type="audio/mpeg-L1" />
         <MediaCodec name="OMX.sprd.mp3l2.decoder" type="audio/mpeg-L2" />
 -->
@@ -200,28 +199,11 @@ Only the three quirks included above are recognized at this point:
             <Feature name="secure-playback" required="true" />
         </MediaCodec>
 <!--
-        <MediaCodec name="OMX.sprd.soft.mpeg4.decoder" type="video/mp4v-es" />
-        <MediaCodec name="OMX.sprd.soft.h263.decoder" type="video/3gpp" />
-        <MediaCodec name="OMX.sprd.soft.h264.decoder" type="video/avc" />
 -->
         <MediaCodec name="OMX.google.mjpg.decoder" type="video/mjpg" />
     </Decoders>
     <Encoders>
 <!--
-        <MediaCodec name="OMX.sprd.mpeg4.encoder" type="video/mp4v-es">
-            <Limit name="size" min="176x144" max="1920x1088" />
-            <Limit name="alignment" value="16x16" />
-            <Limit name="block-size" value="16x16" />
-            <Limit name="blocks-per-second" range="12-245760" />
-            <Limit name="bitrate" range="1-40000000" />
-        </MediaCodec>
-        <MediaCodec name="OMX.sprd.h263.encoder" type="video/3gpp">
-            <Limit name="size" min="176x144" max="1920x1088" />
-            <Limit name="alignment" value="16x16" />
-            <Limit name="block-size" value="16x16" />
-            <Limit name="blocks-per-second" range="12-245760" />
-            <Limit name="bitrate" range="1-40000000" />
-        </MediaCodec>
 -->
         <MediaCodec name="OMX.sprd.h264.encoder" type="video/avc">
             <Limit name="size" min="176x144" max="1920x3840" />

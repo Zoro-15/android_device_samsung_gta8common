@@ -386,67 +386,9 @@ cc_prebuilt_library_shared {
     ],
 }
 
-cc_prebuilt_library_shared {
-    name: "android.hardware.dumpstate@1.0",
-    owner: "samsung",
-    vendor_available: true,
-    prefer: true,
-    compile_multilib: "64",
-    srcs: ["lib64/android.hardware.dumpstate@1.0.so"],
-    shared_libs: [
-        "libhidlbase",
-        "liblog",
-        "libutils",
-        "libcutils",
-    ],
-}
 
-cc_prebuilt_library_shared {
-    name: "android.hardware.dumpstate@1.1",
-    owner: "samsung",
-    vendor_available: true,
-    prefer: true,
-    compile_multilib: "64",
-    srcs: ["lib64/android.hardware.dumpstate@1.1.so"],
-    shared_libs: [
-        "android.hardware.dumpstate@1.0",
-        "libhidlbase",
-        "liblog",
-        "libutils",
-        "libcutils",
-    ],
-}
 
-cc_prebuilt_library_shared {
-    name: "android.hardware.memtrack@1.0",
-    owner: "samsung",
-    vendor_available: true,
-    prefer: true,
-    compile_multilib: "both",
-    arch: {
-        arm: {
-            srcs: ["lib/android.hardware.memtrack@1.0.so"],
-        },
-        arm64: {
-            srcs: ["lib64/android.hardware.memtrack@1.0.so"],
-        },
-    },
-    shared_libs: [
-        "libhidlbase",
-        "liblog",
-        "libutils",
-        "libcutils",
-    ],
-}
 
-prebuilt_hidl_interfaces {
-    name: "gta8_vendor_hidl_interfaces",
-    interfaces: [
-        "android.hardware.memtrack@1.0::IMemtrack",
-        "android.hardware.dumpstate@1.0::IDumpstateDevice",
-        "android.hardware.dumpstate@1.1::IDumpstateDevice",
-    ],
-}
 
 cc_prebuilt_library_shared {
     name: "camera.ums512",
@@ -1157,7 +1099,6 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libui_shim_gta8",
-                "libstagefright_omx_v30",
                 "libstagefright_foundation_v30",
                 "libstagefrighthw",
                 "libutils",
@@ -1282,7 +1223,6 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libui_shim_gta8",
-                "libstagefright_omx_v30",
                 "libstagefright_omx_utils_v30",
                 "libstagefright_foundation_v30",
                 "libstagefrighthw",
@@ -1318,7 +1258,6 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libui_shim_gta8",
-                "libstagefright_omx_v30",
                 "libstagefright_omx_utils_v30",
                 "libstagefright_foundation_v30",
                 "libstagefrighthw",
@@ -1354,7 +1293,6 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libui_shim_gta8",
-                "libstagefright_omx_v30",
                 "libstagefright_omx_utils_v30",
                 "libstagefright_foundation_v30",
                 "libstagefrighthw",
@@ -1390,7 +1328,6 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libui_shim_gta8",
-                "libstagefright_omx_v30",
                 "libstagefright_omx_utils_v30",
                 "libstagefright_foundation_v30",
                 "libstagefrighthw",
@@ -1427,7 +1364,6 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libui_shim_gta8",
-                "libstagefright_omx_v30",
                 "libstagefright_omx_utils_v30",
                 "libstagefright_foundation_v30",
                 "libstagefrighthw",
@@ -1463,7 +1399,6 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libui_shim_gta8",
-                "libstagefright_omx_v30",
                 "libstagefright_omx_utils_v30",
                 "libstagefright_foundation_v30",
                 "libstagefrighthw",
@@ -1498,7 +1433,6 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libui_shim_gta8",
-                "libstagefright_omx_v30",
                 "libstagefright_omx_utils_v30",
                 "libstagefright_foundation_v30",
                 "libstagefrighthw",
@@ -1534,7 +1468,6 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libui_shim_gta8",
-                "libstagefright_omx_v30",
                 "libstagefright_omx_utils_v30",
                 "libstagefright_foundation_v30",
                 "libstagefrighthw",
@@ -2356,7 +2289,6 @@ cc_prebuilt_library_shared {
                 ":gta8_vfix_lib_libstagefright_sprd_mp3dec_so",
             ],
             shared_libs: [
-                "libstagefright_omx_v30",
                 "libstagefright_omx_utils_v30",
                 "libstagefright_foundation_v30",
                 "libstagefrighthw",
@@ -2394,7 +2326,6 @@ cc_prebuilt_library_shared {
                 ":gta8_vfix_lib_libstagefright_sprd_mp3enc_so",
             ],
             shared_libs: [
-                "libstagefright_omx_v30",
                 "libstagefright_omx_utils_v30",
                 "libstagefright_foundation_v30",
                 "libstagefrighthw",

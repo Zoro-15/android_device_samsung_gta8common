@@ -1,4 +1,5 @@
 #!/vendor/bin/sh
+[ "$(getprop persist.vendor.recovery_update)" = "true" ] || exit 0
 if ! applypatch --check EMMC:/dev/block/by-name/recovery$(getprop ro.boot.slot_suffix):67108864:fb3004d71d08f219c75c1a225fc824c60f7291e1; then
   applypatch \
           --patch /vendor/recovery-from-boot.p \
