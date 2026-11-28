@@ -31,6 +31,7 @@ BUILD_BROKEN_DUP_RULES := true
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor/private
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/system_ext/private
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/system_ext/public
+ENABLE_VENDOR_RIL_SERVICE := true
 
 # DEXOPT
 WITH_DEXPREOPT := true
