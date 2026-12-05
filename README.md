@@ -9,6 +9,14 @@ How-to compile it:
 
 git clone https://github.com/ismail-demirbas/android_device_samsung_gta8common.git device/samsung/gta8
 
+cd device/samsung/gta8
+
+cp -r ../../../tools/extract-utils ../../../tools/extract-utils2
+
+rm -rf ../../../tools/extract-utils
+
+cp -r extract-utils ../../../tools/
+
 .extract-files.py "directory where vendor is located"
 
 make your changes and compile
