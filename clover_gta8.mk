@@ -30,3 +30,11 @@ CLOVER_BUILDTYPE ?= UNOFFICIAL
 CLOVER_MAINTAINER ?= Zoro-15
 
 TARGET_ENABLE_BLUR := false
+
+# Debloat non-essential packages
+PRODUCT_PACKAGES_REMOVE += \
+    LiveWallpapersPicker \
+    BookmarkProvider \
+    DeviceAsWebcam \
+    PhotoTable \
+    BasicDreams

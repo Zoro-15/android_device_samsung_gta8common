@@ -20,7 +20,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.health@2.1-impl.recovery
 
-PRODUCT_PACKAGES += vendor.lineage.health-service.default
 PRODUCT_PACKAGES += DeviceFrameworkOverlay \
     DeviceWifiOverlay \
     DeviceSettingsOverlay
@@ -245,16 +244,6 @@ $(call inherit-product, device/samsung/gta8/vendor_fixes/media_codecs/media_code
 $(call inherit-product, device/samsung/gta8/vendor_fixes/omx/omx.mk)
 $(call inherit-product, device/samsung/gta8/vendor_fixes/bt_audio/bt_audio.mk)
 $(call inherit-product, device/samsung/gta8/vendor_fixes/display_orientation_fix/display_orientation_fix.mk)
-
-# Lineage Health
-$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/power_supply/battery/batt_slate_mode)
-$(call soong_config_set,lineage_health,charging_control_charging_enabled,0)
-$(call soong_config_set,lineage_health,charging_control_charging_disabled,1)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
-$(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,true)
-$(call soong_config_set,lineage_health,fast_charge_node,/sys/class/sec/afc/afc_disable_val)
-$(call soong_config_set,lineage_health,fast_charge_value_none,1)
-$(call soong_config_set,lineage_health,fast_charge_value_fast_charge,0)
 
 # Compile critical interactive apps with full AOT machine code
 PRODUCT_DEXPREOPT_SPEED_APPS += \

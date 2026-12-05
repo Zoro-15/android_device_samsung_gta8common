@@ -6,10 +6,6 @@
 DEVICE_PATH := device/samsung/gta8
 TARGET_RELEASETOOLS_EXTENSIONS := device/samsung/gta8
 
-# Inherit from Clover
--include vendor/clover/config/BoardConfigClover.mk
--include vendor/clover/config/BoardConfigReservedSize.mk
-
 # Architecture
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-a
@@ -168,3 +164,7 @@ BOARD_AVB_VENDOR_KEY_PATH := external/avb/test/data/testkey_rsa2048_2.pem
 BOARD_AVB_VENDOR_ALGORITHM := SHA256_RSA2048
 BOARD_AVB_VENDOR_ROLLBACK_INDEX := 0
 BOARD_AVB_VENDOR_ROLLBACK_INDEX_LOCATION := 11
+
+# Inherit from Clover
+-include vendor/clover/config/BoardConfigClover.mk
+-include vendor/clover/config/BoardConfigReservedSize.mk
