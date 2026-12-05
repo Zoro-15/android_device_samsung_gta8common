@@ -27,7 +27,7 @@ PRODUCT_GMS_CLIENTID_BASE := android-samsung-ss
 # Set Clover build device identifier if not already defined
 CLOVER_BUILD ?= gta8
 CLOVER_BUILDTYPE ?= UNOFFICIAL
-CLOVER_MAINTAINER ?= Zoro-15
+CLOVER_MAINTAINER ?= Abhi
 
 TARGET_ENABLE_BLUR := false
 
