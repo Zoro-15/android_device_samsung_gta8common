@@ -21,3 +21,11 @@ PRODUCT_MANUFACTURER := samsung
 TARGET_OTA_ASSERT_DEVICE := gta8,gta8tur,gta8wifi
 
 PRODUCT_GMS_CLIENTID_BASE := android-samsung-ss
+
+# Debloat non-essential packages
+PRODUCT_PACKAGES_REMOVE += \
+    LiveWallpapersPicker \
+    BookmarkProvider \
+    DeviceAsWebcam \
+    PhotoTable \
+    BasicDreams

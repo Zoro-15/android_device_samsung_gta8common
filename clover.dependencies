@@ -1,0 +1,7 @@
+[
+  {
+    "repository": "TabA8-Extended-Kernel",
+    "target_path": "kernel/samsung/gta8",
+    "branch": "main"
+  }
+]

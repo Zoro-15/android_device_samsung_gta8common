@@ -1,9 +1,14 @@
 #
 # SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-FileCopyrightText: The Clover Project
 # SPDX-License-Identifier: Apache-2.0
 #
 DEVICE_PATH := device/samsung/gta8
 TARGET_RELEASETOOLS_EXTENSIONS := device/samsung/gta8
+
+# Inherit from Clover
+-include vendor/clover/config/BoardConfigClover.mk
+-include vendor/clover/config/BoardConfigReservedSize.mk
 
 # Architecture
 TARGET_ARCH := arm64
@@ -34,6 +39,9 @@ SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/system_ext/public
 
 # DEXOPT
 WITH_DEXPREOPT := true
+WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY := false
+DONT_DEXPREOPT_PREBUILTS := false
+WITH_DEXPREOPT_DEBUG_INFO := false
 
 # Kernel
 BOARD_BOOT_HEADER_VERSION := 2

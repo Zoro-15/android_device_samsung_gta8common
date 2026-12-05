@@ -255,3 +255,11 @@ $(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,tru
 $(call soong_config_set,lineage_health,fast_charge_node,/sys/class/sec/afc/afc_disable_val)
 $(call soong_config_set,lineage_health,fast_charge_value_none,1)
 $(call soong_config_set,lineage_health,fast_charge_value_fast_charge,0)
+
+# Compile critical interactive apps with full AOT machine code
+PRODUCT_DEXPREOPT_SPEED_APPS += \
+    Launcher3QuickStep \
+    Settings \
+    ExactCalculator \
+    Dialer \
+    LatinIME

@@ -48,3 +48,10 @@ setupwizard.feature.support_oem_large_screen_landscape_temporary_by_sys_prop=tru
 setupwizard.phenotype_sync_timeout_ms=90000
 sys.internal.emulated=1
 
+# Dexopt
+pm.dexopt.first-boot=speed-profile
+pm.dexopt.boot-after-ota=speed-profile
+pm.dexopt.install=speed-profile
+pm.dexopt.bg-dexopt=speed-profile
+dalvik.vm.systemuicompilerfilter=speed
+
