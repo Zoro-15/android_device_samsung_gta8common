@@ -33,4 +33,15 @@ android_app {
     static_libs: [
         "SettingsLibTile",
     ],
+
+    required: [
+        "privapp-permissions-org.lineageos.folio.xml",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-org.lineageos.folio.xml",
+    src: "privapp-permissions-org.lineageos.folio.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
 }
